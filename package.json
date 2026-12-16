@@ -1,0 +1,12 @@
+{
+  "name": "optical-note",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compare box, ink and hand-adjusted optical alignment in CSS pixels.",
+  "type": "commonjs",
+  "main": "ink.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}
