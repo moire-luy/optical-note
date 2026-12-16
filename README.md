@@ -2,11 +2,11 @@
 
 [한국어로 실행](https://moire-luy.github.io/optical-note/) · [Try in English](https://moire-luy.github.io/optical-note/?lang=en)
 
-Would you pick the same center at 32 pixels?
+Center a letter by eye, then see if you choose the same position in a 32 px badge.
 
 ![Three positions for an F inside a circle](preview.png)
 
-원 안의 F를 눈으로 맞춘 다음 작은 배지 세 개를 비교합니다. 어느 것이 직접 맞춘 배지였는지는 선택한 뒤에 확인할 수 있습니다.
+원 안에 F를 넣고 가운데 정렬을 해도 왼쪽으로 치우쳐 보일 때가 있어요. 눈으로 위치를 맞춘 다음 작은 배지 세 개를 비교해보세요. 하나를 고르고 나면 직접 맞춘 배지가 어느 건지 알 수 있습니다.
 
 ## Try the study
 

@@ -23,8 +23,8 @@ let glyph = 'F',
 const labels = {
   box: ['외곽 중심', 'Box'],
   ink: ['획의 중심', 'Ink'],
-  eye: ['내 배치', 'My pick'],
-  tie: ['구별 어려움', 'No preference'],
+  eye: ['직접 맞춤', 'By eye'],
+  tie: ['구분하기 어려움', 'No preference'],
 };
 const tr = (ko, en) => (lang === 'ko' ? ko : en);
 const label = (key) => tr(...labels[key]);
@@ -153,12 +153,12 @@ function render(focus) {
   if (stage === 2) {
     $('summary').textContent =
       chosen === 'tie'
-        ? tr('구별하기 어려웠어요', 'Too close to call')
+        ? tr('세 배지를 비교해보세요', 'Too close to call')
         : chosen === 'eye'
-          ? tr('두 번 다 내 배치를 골랐어요', 'You picked your own placement')
+          ? tr('직접 맞춘 배지를 고르셨어요', 'You picked your own placement')
           : chosen === 'ink'
-            ? tr('작게 보니 획의 중심을 골랐어요', 'You chose the ink center')
-            : tr('작게 보니 외곽 중심을 골랐어요', 'You chose the box center');
+            ? tr('획의 무게중심을 맞춘 배지를 고르셨어요', 'You chose the ink center')
+            : tr('글자 외곽을 기준으로 맞춘 배지를 고르셨어요', 'You chose the box center');
     $('values').replaceChildren();
     for (const [i, key] of order.entries()) {
       const row = document.createElement('div'),
@@ -177,7 +177,7 @@ function render(focus) {
         Math.hypot(layout[k].x - layout[chosen].x, layout[k].y - layout[chosen].y) < 0.01,
     );
     if (near.length)
-      $('summary').textContent = tr('같은 위치가 두 개 이상입니다', 'Some placements coincide');
+      $('summary').textContent = tr('글자 위치가 같은 배지가 있어요', 'Some badges have the same alignment');
     $('save').disabled = saved;
     $('reason').disabled = saved;
     $('save').textContent = saved ? tr('기록됨', 'Saved') : tr('기록 남기기', 'Save note');
@@ -196,7 +196,7 @@ function showNotes() {
     li.textContent = [
       note.glyph,
       label(note.chosen),
-      tr('내 배치 ', 'My offset ') + coords(note.referenceOffsets.eye),
+      tr('직접 맞춘 위치 ', 'My offset ') + coords(note.referenceOffsets.eye),
       note.reason,
     ]
       .filter(Boolean)
