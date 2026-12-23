@@ -21,10 +21,10 @@ let glyph = 'F',
   chosen,
   saved = false;
 const labels = {
-  box: ['외곽 중심', 'Box'],
-  ink: ['획의 중심', 'Ink'],
+  box: ['외곽 기준', 'Box'],
+  ink: ['무게중심', 'Ink'],
   eye: ['직접 맞춤', 'By eye'],
-  tie: ['구분하기 어려움', 'No preference'],
+  tie: ['구분 안 됨', 'No preference'],
 };
 const tr = (ko, en) => (lang === 'ko' ? ko : en);
 const label = (key) => tr(...labels[key]);
@@ -42,8 +42,9 @@ function translate() {
   });
   $('lang').textContent = tr('English', '한국어');
   $('lang').lang = tr('en', 'ko');
+  $('home').href = 'https://moire-luy.github.io/' + tr('', '?lang=en');
   $('reason').placeholder = tr(
-    '예) 오른쪽 아래가 비어 보여요',
+    '예) 오른쪽 아래가 비어 보임',
     'e.g. Too much space at bottom right',
   );
   render(false);
@@ -51,9 +52,9 @@ function translate() {
 }
 function rasterize() {
   ctx.clearRect(0, 0, side, side);
-  ctx.font = '670 ' + scale * 156 + 'px Bricolage,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  ctx.font = '670 ' + scale * 156 + 'px "Moire Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#81d8d0';
   const m = ctx.measureText(glyph);
   const left = (side + m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2;
   const base = (side + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
@@ -86,7 +87,7 @@ function move(px, py) {
   y = clamp(py);
   paint($('letter'), { x, y });
   $('response').textContent =
-    x !== Math.round(px) || y !== Math.round(py) ? tr('이동 범위 끝', 'Limit reached') : '';
+    x !== Math.round(px) || y !== Math.round(py) ? tr('더 옮길 수 없습니다', 'Limit reached') : '';
 }
 function restart() {
   drag = null;
@@ -153,12 +154,12 @@ function render(focus) {
   if (stage === 2) {
     $('summary').textContent =
       chosen === 'tie'
-        ? tr('세 배지를 비교해보세요', 'Too close to call')
+        ? tr('세 배지 비교', 'Too close to call')
         : chosen === 'eye'
-          ? tr('직접 맞춘 배지를 고르셨어요', 'You picked your own placement')
+          ? tr('직접 맞춘 배지를 골랐습니다', 'You picked your own placement')
           : chosen === 'ink'
-            ? tr('획의 무게중심을 맞춘 배지를 고르셨어요', 'You chose the ink center')
-            : tr('글자 외곽을 기준으로 맞춘 배지를 고르셨어요', 'You chose the box center');
+            ? tr('무게중심으로 맞춘 배지를 골랐습니다', 'You chose the ink center')
+            : tr('외곽 기준으로 맞춘 배지를 골랐습니다', 'You chose the box center');
     $('values').replaceChildren();
     for (const [i, key] of order.entries()) {
       const row = document.createElement('div'),
@@ -177,10 +178,10 @@ function render(focus) {
         Math.hypot(layout[k].x - layout[chosen].x, layout[k].y - layout[chosen].y) < 0.01,
     );
     if (near.length)
-      $('summary').textContent = tr('글자 위치가 같은 배지가 있어요', 'Some badges have the same alignment');
+      $('summary').textContent = tr('위치가 같은 배지가 있습니다', 'Some badges have the same alignment');
     $('save').disabled = saved;
     $('reason').disabled = saved;
-    $('save').textContent = saved ? tr('기록됨', 'Saved') : tr('기록 남기기', 'Save note');
+    $('save').textContent = saved ? tr('저장됨', 'Saved') : tr('기록 저장', 'Save note');
   }
   if (focus) {
     const target =

@@ -6,7 +6,7 @@ Center a letter by eye, then see if you choose the same position in a 32 px badg
 
 ![Three positions for an F inside a circle](preview.png)
 
-원 안에 F를 넣고 가운데 정렬을 해도 왼쪽으로 치우쳐 보일 때가 있어요. 눈으로 위치를 맞춘 다음 작은 배지 세 개를 비교해보세요. 하나를 고르고 나면 직접 맞춘 배지가 어느 건지 알 수 있습니다.
+원 안에 F를 넣고 가운데 정렬을 해도 왼쪽으로 치우쳐 보일 때가 있습니다. 눈으로 가운데를 맞춘 다음 작은 배지 세 개를 비교합니다. 하나를 고르면 배지마다 어떻게 맞췄는지 나옵니다.
 
 ## Try the study
 
@@ -24,7 +24,7 @@ The drawing starts from a 256 px circle and uses the visible glyph bounds as its
 | Ink | Each pixel contributes its alpha to a weighted centroid, which is aligned with the circle. |
 | My pick | A human moves the letter before seeing the measurements. |
 
-This is a practice exercise. No position is scored as correct. At small sizes, different offsets can look identical. The smaller views scale the original raster, so this does not test the effect of font hinting at a new size. Korean uses the system fallback. The font, screen, browser and zoom can affect the result.
+This is a practice exercise. No position is scored as correct. At small sizes, different offsets can look identical. The smaller views scale the original raster, so this does not test the effect of font hinting at a new size. The screen, browser and zoom can affect the result.
 
 ## Use the measurement code
 
@@ -49,4 +49,4 @@ The export contains one record per saved decision. `referenceOffsets` uses the *
 
 Run `node --test` with a current Node.js installation. No package installation is necessary. Contributions with synthetic test cases are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[MIT](LICENSE) for code. [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) uses the [SIL Open Font License](OFL.txt).
+[MIT](LICENSE) for code. `moire-sans.woff2` is a renamed subset of [Pretendard](https://github.com/orioncactus/pretendard) that covers only the characters on this page, under the [SIL Open Font License](OFL.txt).
